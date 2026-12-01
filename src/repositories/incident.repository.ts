@@ -49,6 +49,26 @@ export class IncidentRepository {
     incidents.push(incident);
     return incident;
   }
+
+  updateResolved(id: number, resolved: boolean): IIncident | null {
+    const incident = this.findById(id);
+    if (!incident) {
+      return null;
+    }
+
+    incident.resolved = resolved;
+    return incident;
+  }
+
+  deleteById(id: number): IIncident | null {
+    const index = incidents.findIndex((incident) => incident.id === id);
+    if (index === -1) {
+      return null;
+    }
+
+    const [deleted] = incidents.splice(index, 1);
+    return deleted ?? null;
+  }
 }
 
 export const incidentRepository = new IncidentRepository();

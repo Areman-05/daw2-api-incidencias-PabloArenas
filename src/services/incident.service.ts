@@ -26,6 +26,35 @@ export class IncidentService {
 
     return incidentRepository.create(input);
   }
+
+  updateResolved(id: number, resolved: boolean): IIncident {
+    const updated = incidentRepository.updateResolved(id, resolved);
+    if (!updated) {
+      throw new AppError("Incidencia no encontrada", 404);
+    }
+    return updated;
+  }
+
+  delete(id: number): IIncident {
+    const incident = incidentRepository.findById(id);
+    if (!incident) {
+      throw new AppError("Incidencia no encontrada", 404);
+    }
+
+    if (!incident.resolved) {
+      throw new AppError(
+        "No se puede eliminar una incidencia pendiente",
+        409,
+      );
+    }
+
+    const deleted = incidentRepository.deleteById(id);
+    if (!deleted) {
+      throw new AppError("Incidencia no encontrada", 404);
+    }
+
+    return deleted;
+  }
 }
 
 export const incidentService = new IncidentService();

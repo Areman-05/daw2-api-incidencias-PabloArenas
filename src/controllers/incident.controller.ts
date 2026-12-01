@@ -79,6 +79,32 @@ export class IncidentController {
       next(error);
     }
   }
+
+  updateResolved(req: Request, res: Response, next: NextFunction): void {
+    try {
+      const id = parsePositiveIntId(req.params.id);
+      const { resolved } = req.body as { resolved?: unknown };
+
+      if (typeof resolved !== "boolean") {
+        throw new AppError("El campo resolved debe ser un booleano", 400);
+      }
+
+      const data = incidentService.updateResolved(id, resolved);
+      res.status(200).json({ data });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  delete(req: Request, res: Response, next: NextFunction): void {
+    try {
+      const id = parsePositiveIntId(req.params.id);
+      const data = incidentService.delete(id);
+      res.status(200).json({ data });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 
 export const incidentController = new IncidentController();
