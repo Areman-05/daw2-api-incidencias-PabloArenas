@@ -1,0 +1,61 @@
+### Health
+GET http://localhost:3000/health
+
+### Listado
+GET http://localhost:3000/api/v1/incidents
+
+### Por ID 1
+GET http://localhost:3000/api/v1/incidents/1
+
+### ID ausente
+GET http://localhost:3000/api/v1/incidents/9999
+
+### ID incorrecto
+GET http://localhost:3000/api/v1/incidents/abc
+
+### Alta
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "Teclado del puesto 7",
+  "priority": "high"
+}
+
+### Duplicado
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "  TECLADO DEL PUESTO 7  ",
+  "priority": "high"
+}
+
+### Título vacío
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "priority": "low"
+}
+
+### Prioridad inválida
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "Monitor dañado",
+  "priority": "urgent"
+}
+
+### PATCH resolved
+PATCH http://localhost:3000/api/v1/incidents/1
+Content-Type: application/json
+
+{
+  "resolved": true
+}
+
+### DELETE (solo si resolved=true)
+DELETE http://localhost:3000/api/v1/incidents/2
