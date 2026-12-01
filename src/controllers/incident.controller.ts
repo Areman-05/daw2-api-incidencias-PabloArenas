@@ -1,4 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
+import type {
+  CreateIncidentInput,
+  Priority,
+} from "../interfaces/incident.interface.js";
 import { incidentService } from "../services/incident.service.js";
 import { AppError } from "../utils/app-error.js";
 
@@ -16,6 +20,36 @@ function parsePositiveIntId(rawId: string | undefined): number {
   return id;
 }
 
+function isPriority(value: unknown): value is Priority {
+  return value === "low" || value === "high";
+}
+
+function parseCreateBody(body: unknown): CreateIncidentInput {
+  if (body === null || typeof body !== "object" || Array.isArray(body)) {
+    throw new AppError("El body debe ser un objeto JSON", 400);
+  }
+
+  const { title, priority } = body as Record<string, unknown>;
+
+  if (typeof title !== "string") {
+    throw new AppError("El título debe ser una cadena de texto", 400);
+  }
+
+  const trimmedTitle = title.trim();
+  if (trimmedTitle.length === 0) {
+    throw new AppError("El título no puede estar vacío", 400);
+  }
+
+  if (!isPriority(priority)) {
+    throw new AppError('La prioridad debe ser "low" o "high"', 400);
+  }
+
+  return {
+    title: trimmedTitle,
+    priority,
+  };
+}
+
 export class IncidentController {
   getAll(_req: Request, res: Response, next: NextFunction): void {
     try {
@@ -31,6 +65,16 @@ export class IncidentController {
       const id = parsePositiveIntId(req.params.id);
       const data = incidentService.getById(id);
       res.status(200).json({ data });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  create(req: Request, res: Response, next: NextFunction): void {
+    try {
+      const input = parseCreateBody(req.body);
+      const data = incidentService.create(input);
+      res.status(201).json({ data });
     } catch (error) {
       next(error);
     }

@@ -9,5 +9,8 @@ incidentRouter.get("/", (req, res, next) =>
 incidentRouter.get("/:id", (req, res, next) =>
   incidentController.getById(req, res, next),
 );
+incidentRouter.post("/", (req, res, next) =>
+  incidentController.create(req, res, next),
+);
 
 export default incidentRouter;
