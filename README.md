@@ -131,6 +131,42 @@ Respuesta:
 { "error": "La prioridad debe ser \"low\" o \"high\"" }
 ```
 
+### Ampliación — `PATCH /api/v1/incidents/1` → 200
+
+Body:
+
+```json
+{ "resolved": true }
+```
+
+Respuesta:
+
+```json
+{
+  "data": {
+    "id": 1,
+    "title": "Proyector sin señal",
+    "priority": "high",
+    "resolved": true
+  }
+}
+```
+
+### Ampliación — `DELETE /api/v1/incidents/2` → 200
+
+Solo permite borrar si `resolved` es `true`. Si está pendiente → 409. Si el ID no existe → 404.
+
+```json
+{
+  "data": {
+    "id": 2,
+    "title": "Ratón sustituido",
+    "priority": "low",
+    "resolved": true
+  }
+}
+```
+
 ## Recorrido de una petición POST
 
 1. **Ruta** (`incident.routes.ts`): recibe `POST /api/v1/incidents` y llama al controlador.
